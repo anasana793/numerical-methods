@@ -1,0 +1,130 @@
+/* --------------------------------------------------------------
+   MethodCard.css –  NEW “Glass‑morphism” design
+   --------------------------------------------------------------
+   • البطاقة ( .card-modern ) تستخدم خلفية شفافة مع Blur
+   • تدعم الوضع الفاتح و الداكن عبر متغيّرات CSS الموجودة في
+     custom.css (–color‑bg, –color‑fg, –color‑primary …)
+   • زرّ “Open” ( .btn‑primary‑modern ) هو زرّ outline يتحوّل إلى
+     تعبئة صلبة عند hover.
+   -------------------------------------------------------------- */
+
+/* ---------- 1️⃣  إعداد المتغيّرات الخاصة بالبطاقة ---------- */
+:root {
+  /* Light mode */
+  --card-bg: rgba(255, 255, 255, 0.25);
+  --card-border: rgba(255, 255, 255, 0.35);
+  --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+
+
+
+.card-modern {
+  background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%);
+  border: 3px solid #3f4c6b;
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(63, 76, 107, 0.2),
+              0 0 30px rgba(63, 76, 107, 0.1);
+  overflow: hidden;
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2.5rem 2rem;
+  height: 100%;
+  min-height: 280px;
+
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Animated background effect */
+.card-modern::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 0%, rgba(63, 76, 107, 0.05) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+
+.card-modern h5 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 0 0 0.5rem 0;
+  text-align: center;
+  text-transform: capitalize;
+  background: linear-gradient(135deg, #3f4c6b 0%, #2a3446 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+  z-index: 1;
+  letter-spacing: -0.5px;
+}
+
+
+.btn-primary-modern {
+  margin-top: 1.5rem;
+  align-self: center;
+  padding: 14px 36px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #fff;
+  background: linear-gradient(135deg, #3f4c6b 0%, #2a3446 100%);
+  border: 2px solid #3f4c6b;
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+
+  box-shadow: 0 8px 24px rgba(63, 76, 107, 0.4),
+              0 0 20px rgba(63, 76, 107, 0.2);
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-primary-modern:hover {
+  transform: translateY(-1px) scale(0.96);
+  box-shadow: 0 6px 16px rgba(63, 76, 107, 0.35),
+              0 0 15px rgba(63, 76, 107, 0.2);
+}
+
+/* Icon animation */
+.btn-primary-modern svg {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  width: 20px;
+  height: 20px;
+}
+
+
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  .btn-primary-modern {
+    padding: 12px 28px;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-primary-modern svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
