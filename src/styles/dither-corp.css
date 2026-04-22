@@ -192,3 +192,90 @@ body {
   display: inline-block;
   margin-bottom: 20px;
 }
+
+/* Add to dither-corp.css */
+@media print {
+  .corp-container, .panel-corp, .table-corp {
+    background: white !important;
+    color: black !important;
+    border: 1px solid #ccc !important;
+  }
+  .text-extruded, .form-label {
+    color: black !important;
+    text-shadow: none !important;
+  }
+  .btn-corp {
+    display: none !important; 
+  }
+}
+
+/* --- PDF PREVIEW & EXPORT STYLES --- */
+/* This forces everything inside the preview area to be a clean white document */
+.pdf-style-override, 
+.pdf-style-override *, 
+.pdf-style-override div, 
+.pdf-style-override p, 
+.pdf-style-override h2, 
+.pdf-style-override h3, 
+.pdf-style-override h4, 
+.pdf-style-override h5, 
+.pdf-style-override h6, 
+.pdf-style-override table, 
+.pdf-style-override tr, 
+.pdf-style-override td, 
+.pdf-style-override th {
+    color: black !important;
+    background-color: white !important;
+    background: white !important;
+    border-color: #ccc !important;
+    text-shadow: none !important;
+    font-family: 'Arial', sans-serif !important;
+    box-shadow: none !important;
+}
+
+/* Special fix for the table inside the preview to look like a textbook */
+.pdf-style-override .table-corp {
+    width: 100% !important;
+    border: 1px solid #000 !important;
+    border-collapse: collapse !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+
+.pdf-style-override .table-corp td, 
+.pdf-style-override .table-corp th {
+    border: 1px solid #000 !important;
+    color: black !important;
+    padding: 8px !important;
+}
+
+/* Add a "Paper" effect to the container in the modal */
+.pdf-paper-container {
+    background-color: white !important;
+    color: black !important;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5) !important;
+    margin: auto;
+}
+/* PDF OVERRIDES */
+.pdf-result-container {
+    background: white !important;
+    color: black !important;
+    padding: 20px !important;
+}
+
+.pdf-title {
+    color: black !important;
+    text-shadow: none !important;
+    font-weight: bold !important;
+}
+
+.pdf-subtitle {
+    color: #666 !important;
+    font-weight: bold !important;
+}
+
+.pdf-text {
+    color: black !important;
+}
+
+

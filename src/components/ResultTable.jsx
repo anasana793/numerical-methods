@@ -1,90 +1,54 @@
-import React from "react";
-
-
-const METHOD_CONFIGS = {
-  "bisection": {
-    columns: [
-      { header: "XL", key: "xl" },
-      { header: "F(XL)", key: "fxl" },
-      { header: "XU", key: "xu" },
-      { header: "F(XU)", key: "fxu" },
-      { header: "XR", key: "xr" },
-      { header: "F(XR)", key: "fxr" },
-    ]
-  },
-  "false-position": {
-    columns: [
-      { header: "XL", key: "xl" },
-      { header: "F(XL)", key: "fxl" },
-      { header: "XU", key: "xu" },
-      { header: "F(XU)", key: "fxu" },
-      { header: "XR", key: "xr" },
-      { header: "F(XR)", key: "fxr" },
-    ]
-  },
-  "newton": {
-    columns: [
-      { header: "xᵢ", key: "xi" },
-      { header: "F(xᵢ)", key: "fxi" },
-      { header: "F'(xᵢ)", key: "dfxi" },
-    ]
-  },
-  "secant": {
-    columns: [
-      { header: "Xᵢ₋₁", key: "x_prev" },
-      { header: "F(Xᵢ₋₁)", key: "f_prev" },
-      { header: "Xᵢ", key: "x_curr" },
-      { header: "F(Xᵢ)", key: "f_curr" },
-    ]
-  },
-  "fixed-point": {
-    columns: [
-      { header: "xᵢ", key: "xi" },
-      { header: "g(xᵢ)", key: "xr" },
-    ]
-  }
-};
-
 export default function ResultTable({ data, method }) {
-  if (!data || data.length === 0) return null;
+  const isSecant = data.length > 0 && 'x_prev' in data[0];
+  const isNewton = data.length > 0 && 'fxi' in data[0];
+  const isBracketed = data.length > 0 && 'fxl' in data[0];
 
-
-  const config = METHOD_CONFIGS[method] || { 
-    columns: [{ header: "XR", key: "xr" }] 
-  };
+  // Change class based on whether it's a PDF export or app view
+  // We can detect this by checking if the method is passed from a PDF context
+  // but for now, let's just use a simple class that works for both.
+  const tableClass = "table-corp mt-4"; 
 
   return (
     <div className="table-responsive">
-      <table className="table-corp mt-4">
+      <table className={tableClass}>
         <thead style={{ textAlign: 'center' }}>
           <tr>
             <th>#</th>
-            {config.columns.map((col, idx) => (
-              <th key={idx}>{col.header}</th>
-            ))}
+            {isBracketed ? (
+              <><th>XL</th><th>F(XL)</th><th>XU</th><th>F(XU)</th><th>XR</th><th>F(XR)</th></>
+            ) : isSecant ? (
+              <><th>Xᵢ₋₁</th><th>F(Xᵢ₋₁)</th><th>Xᵢ</th><th>F(Xᵢ)</th></>
+            ) : isNewton ? (
+              <><th>xᵢ</th><th>F(xᵢ)</th><th>F'(xᵢ)</th></>
+            ) : (
+              <th>XR</th>
+            )}
             <th>ERROR</th>
           </tr>
         </thead>
         <tbody>
-          {data.map((row, i) => (
-            <tr key={i}>
+          {data.map((row) => (
+            <tr key={row.i}>
               <td>{row.i}</td>
-              
-
-              {config.columns.map((col, idx) => (
-                <td key={idx}>
-                  {typeof row[col.key] === 'number' 
-                    ? row[col.key].toFixed(4) 
-                    : row[col.key] ?? "—"}
-                </td>
-              ))}
-
-
-              <td>
-                {row.error != null 
-                  ? (row.error * 100).toFixed(2) + "%" 
-                  : "—"}
-              </td>
+              {isBracketed ? (
+                <>
+                  <td>{row.xl.toFixed(4)}</td><td>{row.fxl.toFixed(4)}</td>
+                  <td>{row.xu.toFixed(4)}</td><td>{row.fxu.toFixed(4)}</td>
+                  <td>{row.xr.toFixed(4)}</td><td>{row.fxr.toFixed(4)}</td>
+                </>
+              ) : isSecant ? (
+                <>
+                  <td>{row.x_prev.toFixed(4)}</td><td>{row.f_prev.toFixed(4)}</td>
+                  <td>{row.x_curr.toFixed(4)}</td><td>{row.f_curr.toFixed(4)}</td>
+                </>
+              ) : isNewton ? (
+                <>
+                  <td>{row.xi.toFixed(4)}</td><td>{row.fxi.toFixed(4)}</td><td>{row.dfxi.toFixed(4)}</td>
+                </>
+              ) : (
+                <td>{row.xr?.toFixed(4)}</td>
+              )}
+              <td>{row.error != null ? (row.error * 100).toFixed(2) + "%" : "—"}</td>
             </tr>
           ))}
         </tbody>
