@@ -1,13 +1,4 @@
-// src/methods/gauss.js
-/**
- * Gaussian elimination (with partial pivoting) for an
- * augmented matrix supplied as a string:
- *  "a11,a12,...,a1n,b1; a21,a22,...,a2n,b2; …"
- *
- * @param {string} matrixString
- * @returns {{ finalMatrix: number[][], solution: number[] }}
- * @throws Will throw if matrix dimensions are wrong or a zero pivot is found.
- */
+
 export function solveGauss(matrixString) {
   if (!matrixString) throw new Error("Please enter the matrix");
 

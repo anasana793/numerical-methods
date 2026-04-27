@@ -1,4 +1,3 @@
-// src/methods/fixedPoint.js
 import { parseFunction } from "../utils/parseFunction";
 
 export function fixedPoint(gx, x0, tol, maxIter) {

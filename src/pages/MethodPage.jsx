@@ -224,7 +224,7 @@ export default function MethodPage() {
               </p>
             </div>
 
-            {/* Inside the PREVIEW MODAL in MethodPage.jsx */}
+            
             <div
               id="pdf-preview-content"
               className="pdf-paper-container pdf-style-override"

@@ -1,12 +1,4 @@
 
-/**
- * LU Decomposition (Doolittle) + forward/backward substitution.
- * Input: the same augmented‑matrix string format as solveGauss.
- *
- * @param {string} matrixString
- * @returns {{ L: number[][], U: number[][], solution: number[] }}
- * @throws إذا كان هناك صفّ أو عمود صفري في القطر.
- */
 export function solveLU(matrixString) {
   if (!matrixString) throw new Error("Please enter the matrix");
 

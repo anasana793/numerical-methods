@@ -1,15 +1,4 @@
 
-/**
- * Gauss‑Jordan elimination (full reduction to RREF)
- *
- * @param {string} matrixString   // مثال: "2,1,5; 3,4,14"
- * @returns {{ finalMatrix: number[][], solution: number[] }}
- *
- *   finalMatrix  → المصفوفة الموسَّعة بعد التحويل إلى الشكل الصف‑المخفض (RREF)
- *   solution     → قيم المتغيّرات (العمود الأخير للمصفوفة)
- *
- * @throws إذا كان حجم المصفوفة غير صالح أو إذا وجد محور (pivot) صفر → نظام غير قابل للحل.
- */
 export function solveGaussJordan(matrixString) {
   if (!matrixString) throw new Error("Please enter the matrix.");
 

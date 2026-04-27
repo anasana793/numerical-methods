@@ -1,4 +1,4 @@
-// src/methods/cramer.js
+
 
 function calculateDet(matrix) {
     let n = matrix.length;
