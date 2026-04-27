@@ -14,7 +14,7 @@ export default function MatrixTable({ matrix, isPdf }) {
     );
   }
 
-  // If isPdf is true, we render the table WITHOUT the overflow div
+
   if (isPdf) {
     return (
       <table className="table-corp mt-2 mb-4">
@@ -33,7 +33,7 @@ export default function MatrixTable({ matrix, isPdf }) {
     );
   }
 
-  // Normal view for the app
+
   return (
     <div style={{ overflowX: 'auto', width: '100%' }}>
       <table className="table-corp mt-2 mb-4" style={{ minWidth: 'max-content' }}>

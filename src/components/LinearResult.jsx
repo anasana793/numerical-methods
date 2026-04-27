@@ -4,7 +4,7 @@ import MatrixTable from "./MatrixTable";
 export default function LinearResult({ method, solution, finalMatrix, L, U, detA, determinants, isPdf }) {
   if (!solution) return null;
 
-  // If isPdf is true, we use a simple div. If false, we use the "corp" design.
+
   const containerClass = isPdf ? "pdf-result-container" : "mt-4 panel-corp";
   const titleClass = isPdf ? "pdf-title" : "text-extruded";
   const textClass = isPdf ? "pdf-text" : "solution-text";
